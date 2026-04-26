@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Build output
+# dist/  # Kept for users - can run CLI directly after clone
+build/
+out/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Cache and temp
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.jest/
+coverage/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Project specific (do not include score.json - round metadata)
+score.json
+*.tmp
+*.temp
+data/output/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo

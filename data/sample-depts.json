@@ -1,0 +1,56 @@
+{
+  "departments": [
+    {
+      "code": "XSQ",
+      "name": "心外科",
+      "type": "手术科室",
+      "level": "省级重点"
+    },
+    {
+      "code": "SJWK",
+      "name": "神经外科",
+      "type": "手术科室",
+      "level": "国家级重点"
+    },
+    {
+      "code": "GK",
+      "name": "骨科",
+      "type": "手术科室",
+      "level": "省级重点"
+    },
+    {
+      "code": "PWK",
+      "name": "普外科",
+      "type": "手术科室",
+      "level": "市级重点"
+    },
+    {
+      "code": "MNWK",
+      "name": "泌尿外科",
+      "type": "手术科室",
+      "level": "普通"
+    },
+    {
+      "code": "XWK",
+      "name": "胸外科",
+      "type": "手术科室",
+      "level": "省级重点"
+    },
+    {
+      "code": "ZZK",
+      "name": "重症医学科",
+      "type": "ICU",
+      "level": "国家级重点"
+    },
+    {
+      "code": "FK",
+      "name": "妇科",
+      "type": "手术科室",
+      "level": "普通"
+    }
+  ],
+  "metadata": {
+    "generated_at": "2024-02-01",
+    "version": "1.0"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "口径规则定义",
+  "description": "医疗指标口径规则的数据结构定义",
+  "type": "object",
+  "required": ["indicator_name", "nhc_definition", "his_definition", "qc_definition", "ambiguity_type", "description"],
+  "properties": {
+    "indicator_name": {
+      "type": "string",
+      "description": "指标名称"
+    },
+    "nhc_definition": {
+      "type": "string",
+      "description": "卫健委口径定义"
+    },
+    "his_definition": {
+      "type": "string",
+      "description": "HIS系统口径定义"
+    },
+    "qc_definition": {
+      "type": "string",
+      "description": "质控系统口径定义"
+    },
+    "ambiguity_type": {
+      "type": "string",
+      "enum": ["time_window", "denominator", "numerator", "threshold", "inclusion", "exclusion", "calculation"],
+      "description": "歧义类型：时间窗口/分母/分子/阈值/包含/排除/计算方式"
+    },
+    "description": {
+      "type": "string",
+      "description": "歧义描述"
+    },
+    "explanation": {
+      "type": "string",
+      "description": "歧义解释说明"
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["hint", "warning", "critical"],
+      "description": "严重度：提示/警告/严重"
+    },
+    "his_deviation": {
+      "type": "string",
+      "description": "HIS口径可能的偏离方向"
+    },
+    "qc_deviation": {
+      "type": "string",
+      "description": "质控口径可能的偏离方向"
+    }
+  }
+}

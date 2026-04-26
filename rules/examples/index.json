@@ -1,0 +1,72 @@
+{
+  "version": "1.0.0",
+  "description": "医疗指标口径规则示例库索引",
+  "rules": [
+    {
+      "file": "surgery-complications.json",
+      "indicator_name": "手术并发症发生率",
+      "ambiguity_type": "time_window",
+      "severity": "critical"
+    },
+    {
+      "file": "hai-rate.json",
+      "indicator_name": "医院感染发生率",
+      "ambiguity_type": "denominator",
+      "severity": "warning"
+    },
+    {
+      "file": "readmission-rate.json",
+      "indicator_name": "非计划再入院率",
+      "ambiguity_type": "time_window",
+      "severity": "critical"
+    },
+    {
+      "file": "over-30-day.json",
+      "indicator_name": "住院超30天病例率",
+      "ambiguity_type": "calculation",
+      "severity": "warning"
+    },
+    {
+      "file": "surgery-ratio.json",
+      "indicator_name": "手术占比",
+      "ambiguity_type": "inclusion",
+      "severity": "warning"
+    },
+    {
+      "file": "avg-length-of-stay.json",
+      "indicator_name": "平均住院日",
+      "ambiguity_type": "calculation",
+      "severity": "warning"
+    },
+    {
+      "file": "drug-ratio.json",
+      "indicator_name": "药占比",
+      "ambiguity_type": "calculation",
+      "severity": "warning"
+    },
+    {
+      "file": "consumable-ratio.json",
+      "indicator_name": "耗占比",
+      "ambiguity_type": "inclusion",
+      "severity": "warning"
+    },
+    {
+      "file": "critical-patient-ratio.json",
+      "indicator_name": "危重患者比例",
+      "ambiguity_type": "definition",
+      "severity": "warning"
+    },
+    {
+      "file": "surgery-antibiotic-use.json",
+      "indicator_name": "围手术期预防性抗菌药物使用率",
+      "ambiguity_type": "inclusion",
+      "severity": "warning"
+    },
+    {
+      "file": "unplanned-readmission.json",
+      "indicator_name": "非计划再入院率",
+      "ambiguity_type": "time_window",
+      "severity": "critical"
+    }
+  ]
+}

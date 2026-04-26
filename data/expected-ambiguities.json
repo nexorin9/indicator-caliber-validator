@@ -1,0 +1,58 @@
+{
+  "version": "1.0.0",
+  "description": "示例数据中的预期歧义点列表（用于回归测试验证）",
+  "total_expected_ambiguities": 86,
+  "ambiguities": [
+    {
+      "indicator": "手术并发症发生率",
+      "dept": "心外科",
+      "month": "2024-01",
+      "type": "time_window",
+      "his_value": 12,
+      "qc_value": 8,
+      "expected_deviation_rate": 50.0,
+      "severity": "critical"
+    },
+    {
+      "indicator": "医院感染发生率",
+      "dept": "心外科",
+      "month": "2024-01",
+      "type": "denominator",
+      "his_value": 8,
+      "qc_value": 6,
+      "expected_deviation_rate": 33.33,
+      "severity": "critical"
+    },
+    {
+      "indicator": "非计划再入院率",
+      "dept": "心外科",
+      "month": "2024-01",
+      "type": "time_window",
+      "his_value": 5,
+      "qc_value": 3,
+      "expected_deviation_rate": 66.67,
+      "severity": "critical"
+    },
+    {
+      "indicator": "住院超30天病例率",
+      "dept": "心外科",
+      "month": "2024-01",
+      "type": "calculation",
+      "his_value": 3,
+      "qc_value": 2,
+      "expected_deviation_rate": 50.0,
+      "severity": "critical"
+    },
+    {
+      "indicator": "手术占比",
+      "dept": "心外科",
+      "month": "2024-01",
+      "type": "inclusion",
+      "his_value": 95,
+      "qc_value": 150,
+      "expected_deviation_rate": 36.67,
+      "severity": "critical"
+    }
+  ],
+  "notes": "示例数据包含 16 条记录（8个科室 x 2个月），预期检测到 86 个歧义点。歧义主要来源：(1) 手术并发症时间窗口不同（ HIS全期间 vs 质控72h），(2) 院感分母口径不同（出院vs监测覆盖），(3) 再入院时间窗口不同（ HIS15天 vs 质控7天），(4) 手术占比分子定义不同（计费vs病案）。"
+}

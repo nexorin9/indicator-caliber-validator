@@ -1,0 +1,11 @@
+{
+  "rules_path": "rules/examples",
+  "his_data": "data/his-sample-data.csv",
+  "qc_data": "data/qc-sample-data.csv",
+  "output_dir": "output",
+  "format": ["html", "csv"],
+  "verbose": false,
+  "json": false,
+  "no_html": false,
+  "no_csv": false
+}

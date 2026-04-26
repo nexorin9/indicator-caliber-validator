@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>医疗指标口径歧义检测报告</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+      background: #f5f7fa;
+      color: #333;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 10px;
+      font-size: 24px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #7f8c8d;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    /* 摘要卡片区 */
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+    .card {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .card-title {
+      font-size: 12px;
+      color: #95a5a6;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .card-value {
+      font-size: 32px;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+    .card-value.critical { color: #e74c3c; }
+    .card-value.warning { color: #f39c12; }
+    .card-value.hint { color: #3498db; }
+    .card-sub {
+      font-size: 12px;
+      color: #95a5a6;
+      margin-top: 5px;
+    }
+
+    /* 筛选区 */
+    .filter-section {
+      background: white;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .filter-row {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .filter-group label {
+      font-size: 14px;
+      color: #7f8c8d;
+    }
+    .filter-group select, .filter-group input {
+      padding: 6px 12px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .btn {
+      padding: 6px 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+    .btn-primary {
+      background: #3498db;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #2980b9;
+    }
+    .btn-export {
+      background: #27ae60;
+      color: white;
+      margin-left: auto;
+    }
+    .btn-export:hover {
+      background: #229954;
+    }
+
+    /* 表格区 */
+    .table-container {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    thead {
+      background: #34495e;
+      color: white;
+    }
+    th {
+      padding: 12px 15px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+    th:hover {
+      background: #2c3e50;
+    }
+    th .sort-icon {
+      margin-left: 5px;
+      font-size: 12px;
+    }
+    td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #ecf0f1;
+      font-size: 14px;
+    }
+    tbody tr:hover {
+      background: #f8f9fa;
+    }
+    tbody tr.hidden {
+      display: none;
+    }
+
+    /* 严重度标签 */
+    .severity-badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .severity-critical {
+      background: #fdecea;
+      color: #e74c3c;
+    }
+    .severity-warning {
+      background: #fef9e7;
+      color: #f39c12;
+    }
+    .severity-hint {
+      background: #ebf5fb;
+      color: #3498db;
+    }
+
+    /* 歧义类型标签 */
+    .type-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-size: 11px;
+      background: #ecf0f1;
+      color: #7f8c8d;
+    }
+
+    /* 图表区 */
+    .chart-section {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .chart-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+    #severityChart {
+      max-width: 100%;
+      height: 200px;
+    }
+
+    /* 页脚 */
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      padding: 20px;
+      color: #95a5a6;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>医疗指标口径歧义检测报告</h1>
+    <div class="subtitle" id="reportTime">生成时间：-</div>
+
+    <!-- 摘要卡片 -->
+    <div class="summary-cards">
+      <div class="card">
+        <div class="card-title">总歧义数</div>
+        <div class="card-value" id="totalCount">-</div>
+        <div class="card-sub">检测到的口径歧义</div>
+      </div>
+      <div class="card">
+        <div class="card-title">严重</div>
+        <div class="card-value critical" id="criticalCount">-</div>
+        <div class="card-sub">偏离 >30%</div>
+      </div>
+      <div class="card">
+        <div class="card-title">警告</div>
+        <div class="card-value warning" id="warningCount">-</div>
+        <div class="card-sub">偏离 10-30%</div>
+      </div>
+      <div class="card">
+        <div class="card-title">提示</div>
+        <div class="card-value hint" id="hintCount">-</div>
+        <div class="card-sub">偏离 <10%</div>
+      </div>
+      <div class="card">
+        <div class="card-title">风险评分</div>
+        <div class="card-value" id="riskScore">-</div>
+        <div class="card-sub">0-100，越低风险越高</div>
+      </div>
+    </div>
+
+    <!-- 图表区 -->
+    <div class="chart-section">
+      <div class="chart-title">歧义类型分布</div>
+      <canvas id="typeChart"></canvas>
+    </div>
+
+    <!-- 筛选区 -->
+    <div class="filter-section">
+      <div class="filter-row">
+        <div class="filter-group">
+          <label>科室：</label>
+          <select id="filterDept">
+            <option value="">全部科室</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>指标：</label>
+          <select id="filterIndicator">
+            <option value="">全部指标</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>严重度：</label>
+          <select id="filterSeverity">
+            <option value="">全部</option>
+            <option value="critical">严重</option>
+            <option value="warning">警告</option>
+            <option value="hint">提示</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" onclick="applyFilters()">筛选</button>
+        <button class="btn btn-primary" onclick="resetFilters()">重置</button>
+        <button class="btn btn-export" onclick="exportFilteredCSV()">导出当前筛选结果</button>
+      </div>
+    </div>
+
+    <!-- 歧义清单表格 -->
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th onclick="sortTable('indicator_name')">指标名称 <span class="sort-icon">↕</span></th>
+            <th onclick="sortTable('dept')">科室 <span class="sort-icon">↕</span></th>
+            <th onclick="sortTable('month')">月份 <span class="sort-icon">↕</span></th>
+            <th onclick="sortTable('ambiguity_type')">歧义类型 <span class="sort-icon">↕</span></th>
+            <th onclick="sortTable('his_value')">HIS数值 <span class="sort-icon">↕</span></th>
+            <th onclick="sortTable('qc_value')">质控数值 <span class="sort-icon">↕</span></th>
+            <th onclick="sortTable('deviation_rate')">偏离度 <span class="sort-icon">↕</span></th>
+            <th onclick="sortTable('severity')">严重度 <span class="sort-icon">↕</span></th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody id="ambiguityTable">
+          <!-- 数据将通过 JavaScript 注入 -->
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer">
+      <p>本报告由 indicator-caliber-validator 自动生成</p>
+      <p>仅供内部数据核对使用，请勿作为正式数据上报依据</p>
+    </div>
+  </div>
+
+  <script>
+    // 全局数据存储
+    let allData = [];
+    let filteredData = [];
+
+    // 初始化
+    window.onload = function() {
+      // 检查是否有注入数据
+      if (window.reportData) {
+        renderReport(window.reportData);
+      }
+    };
+
+    // 渲染报告
+    function renderReport(data) {
+      allData = data.detection_result?.mismatches || [];
+      filteredData = [...allData];
+
+      // 更新摘要卡片
+      document.getElementById('reportTime').textContent = '生成时间：' + (data.generated_at || new Date().toLocaleString());
+      document.getElementById('totalCount').textContent = data.detection_result?.total_ambiguities || 0;
+      document.getElementById('criticalCount').textContent = data.detection_result?.critical_count || 0;
+      document.getElementById('warningCount').textContent = data.detection_result?.warning_count || 0;
+      document.getElementById('hintCount').textContent = data.detection_result?.hint_count || 0;
+      document.getElementById('riskScore').textContent = data.overall_risk_score ?? '-';
+
+      // 填充筛选下拉框
+      populateFilters();
+
+      // 渲染表格
+      renderTable();
+
+      // 渲染图表
+      renderCharts(data);
+    }
+
+    // 填充筛选器选项
+    function populateFilters() {
+      const depts = [...new Set(allData.map(d => d.dept))].sort();
+      const indicators = [...new Set(allData.map(d => d.indicator_name))].sort();
+
+      const deptSelect = document.getElementById('filterDept');
+      const indicatorSelect = document.getElementById('filterIndicator');
+
+      depts.forEach(dept => {
+        const opt = document.createElement('option');
+        opt.value = dept;
+        opt.textContent = dept;
+        deptSelect.appendChild(opt);
+      });
+
+      indicators.forEach(indicator => {
+        const opt = document.createElement('option');
+        opt.value = indicator;
+        opt.textContent = indicator;
+        indicatorSelect.appendChild(opt);
+      });
+    }
+
+    // 渲染表格
+    function renderTable() {
+      const tbody = document.getElementById('ambiguityTable');
+      tbody.innerHTML = '';
+
+      filteredData.forEach(item => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${item.indicator_name}</td>
+          <td>${item.dept}</td>
+          <td>${item.month}</td>
+          <td><span class="type-badge">${getAmbiguityTypeLabel(item.ambiguity_type)}</span></td>
+          <td>${item.his_value}</td>
+          <td>${item.qc_value}</td>
+          <td>${item.deviation_rate.toFixed(1)}%</td>
+          <td><span class="severity-badge severity-${item.severity}">${getSeverityLabel(item.severity)}</span></td>
+          <td>${item.explanation || '-'}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // 渲染图表
+    function renderCharts(data) {
+      // 歧义类型分布柱状图
+      const typeCanvas = document.getElementById('typeChart');
+      const ctx = typeCanvas.getContext('2d');
+
+      // 计算各类型数量
+      const typeCounts = {};
+      allData.forEach(d => {
+        typeCounts[d.ambiguity_type] = (typeCounts[d.ambiguity_type] || 0) + 1;
+      });
+
+      const labels = Object.keys(typeCounts);
+      const values = Object.values(typeCounts);
+
+      // 设置 canvas 尺寸
+      typeCanvas.width = typeCanvas.parentElement.clientWidth;
+      typeCanvas.height = 200;
+
+      // 绘制柱状图
+      const barWidth = 60;
+      const gap = 40;
+      const startX = 60;
+      const maxHeight = 150;
+
+      ctx.clearRect(0, 0, typeCanvas.width, typeCanvas.height);
+
+      // 绘制 Y 轴
+      ctx.beginPath();
+      ctx.moveTo(50, 10);
+      ctx.lineTo(50, 190);
+      ctx.strokeStyle = '#95a5a6';
+      ctx.stroke();
+
+      // 绘制 X 轴
+      ctx.beginPath();
+      ctx.moveTo(50, 190);
+      ctx.lineTo(typeCanvas.width - 20, 190);
+      ctx.strokeStyle = '#95a5a6';
+      ctx.stroke();
+
+      const maxVal = Math.max(...values);
+
+      labels.forEach((label, i) => {
+        const x = startX + i * (barWidth + gap);
+        const height = (values[i] / maxVal) * maxHeight;
+        const y = 190 - height;
+
+        // 绘制柱形
+        ctx.fillStyle = '#3498db';
+        ctx.fillRect(x, y, barWidth, height);
+
+        // 绘制数值
+        ctx.fillStyle = '#333';
+        ctx.font = '12px Microsoft YaHei';
+        ctx.textAlign = 'center';
+        ctx.fillText(values[i].toString(), x + barWidth / 2, y - 5);
+
+        // 绘制标签
+        ctx.fillStyle = '#7f8c8d';
+        ctx.fillText(getAmbiguityTypeLabel(label), x + barWidth / 2, 205);
+      });
+    }
+
+    // 筛选
+    function applyFilters() {
+      const dept = document.getElementById('filterDept').value;
+      const indicator = document.getElementById('filterIndicator').value;
+      const severity = document.getElementById('filterSeverity').value;
+
+      filteredData = allData.filter(item => {
+        if (dept && item.dept !== dept) return false;
+        if (indicator && item.indicator_name !== indicator) return false;
+        if (severity && item.severity !== severity) return false;
+        return true;
+      });
+
+      renderTable();
+    }
+
+    // 重置筛选
+    function resetFilters() {
+      document.getElementById('filterDept').value = '';
+      document.getElementById('filterIndicator').value = '';
+      document.getElementById('filterSeverity').value = '';
+      filteredData = [...allData];
+      renderTable();
+    }
+
+    // 导出 CSV
+    function exportFilteredCSV() {
+      const headers = ['指标名称', '科室', '月份', '歧义类型', 'HIS数值', '质控数值', '偏离度', '严重度', '说明'];
+      const rows = filteredData.map(item => [
+        item.indicator_name,
+        item.dept,
+        item.month,
+        getAmbiguityTypeLabel(item.ambiguity_type),
+        item.his_value,
+        item.qc_value,
+        item.deviation_rate.toFixed(1) + '%',
+        getSeverityLabel(item.severity),
+        item.explanation || ''
+      ]);
+
+      const csvContent = [headers, ...rows].map(row => row.map(cell => `"${cell}"`).join(',')).join('\n');
+
+      // 添加 BOM 以支持 Excel 打开 UTF-8 编码的 CSV
+      const BOM = '\uFEFF';
+      const blob = new Blob([BOM + csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `歧义检测报告_${new Date().toISOString().slice(0,10)}.csv`;
+      link.click();
+
+      URL.revokeObjectURL(url);
+    }
+
+    // 排序
+    let sortColumn = '';
+    let sortAsc = true;
+
+    function sortTable(column) {
+      if (sortColumn === column) {
+        sortAsc = !sortAsc;
+      } else {
+        sortColumn = column;
+        sortAsc = true;
+      }
+
+      filteredData.sort((a, b) => {
+        const aVal = a[column];
+        const bVal = b[column];
+        if (typeof aVal === 'number') {
+          return sortAsc ? aVal - bVal : bVal - aVal;
+        }
+        return sortAsc ? String(aVal).localeCompare(String(bVal)) : String(bVal).localeCompare(String(aVal));
+      });
+
+      renderTable();
+    }
+
+    // 获取严重度标签
+    function getSeverityLabel(severity) {
+      const labels = { critical: '严重', warning: '警告', hint: '提示' };
+      return labels[severity] || severity;
+    }
+
+    // 获取歧义类型标签
+    function getAmbiguityTypeLabel(type) {
+      const labels = {
+        time_window: '时间窗口',
+        denominator: '分母',
+        numerator: '分子',
+        threshold: '阈值',
+        inclusion: '包含范围',
+        exclusion: '排除范围',
+        calculation: '计算方式'
+      };
+      return labels[type] || type;
+    }
+  </script>
+</body>
+</html>

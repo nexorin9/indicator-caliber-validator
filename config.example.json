@@ -1,0 +1,20 @@
+{
+  // 规则库路径（必填）
+  "rules_path": "rules/examples",
+  // HIS数据文件路径（必填）
+  "his_data": "data/his-sample-data.csv",
+  // 质控系统数据文件路径（必填）
+  "qc_data": "data/qc-sample-data.csv",
+  // 输出目录
+  "output_dir": "output",
+  // 输出格式：html, csv, json
+  "format": ["html", "csv"],
+  // 详细输出模式
+  "verbose": false,
+  // 输出JSON格式结果
+  "json": false,
+  // 不生成HTML报告
+  "no_html": false,
+  // 不生成CSV报告
+  "no_csv": false
+}
